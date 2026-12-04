@@ -981,7 +981,7 @@ function viewTrack(id) {
 
 /* ================= dashboard + driver ================= */
 var dashTab = "orders", dashFilter = "all", settlePlace = "", settleMonth = "";
-var lastSeenCount = 0;
+var lastCount = 0;
 
 function kpi(k, v, d) {
   return '<div class="kpi"><div class="k">' + esc(k) + '</div><div class="v">' + v + '</div>' + (d ? '<div class="d">' + d + '</div>' : '') + '</div>';
@@ -1451,6 +1451,11 @@ function syncFromStorage() {
   if (grew && (parseHash()[0] || "") === "dashboard") { beep(); toast("🔔 طلب جديد وصل للشركة"); }
   render();
 }
+
+window.addEventListener("error", function () {
+  var a = document.getElementById("app");
+  if (a && !a.innerHTML) a.innerHTML = '<div class="wrap"><div class="card">حصل خطأ في تحميل الديمو. حدّث الصفحة وجرب تاني.</div></div>';
+});
 
 function init() {
   loadDB(); loadCart(); loadAddr(); loadDriver();
